@@ -32,6 +32,13 @@ fi
 dart $PROJECT_DIR/tool/env.dart
 
 cd $PROJECT_DIR/test_node_server
+if [ -z "$INAPPWEBVIEW_TEST_HOST" ]; then
+  # Emulator aliases for the host's loopback are not addresses the host can bind.
+  case "$NODE_SERVER_IP" in
+    10.0.2.2|10.0.3.2) ;;
+    *) export INAPPWEBVIEW_TEST_HOST="$NODE_SERVER_IP" ;;
+  esac
+fi
 node index.js &
 
 # Only for Android
