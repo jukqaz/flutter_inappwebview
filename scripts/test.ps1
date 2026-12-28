@@ -72,7 +72,8 @@ try {
     # Start Node Server
     Write-Host "Starting Node Server..."
     Push-Location (Join-Path $ProjectDir "test_node_server")
-    if ([string]::IsNullOrWhiteSpace($env:INAPPWEBVIEW_TEST_HOST)) {
+    # Emulator aliases for the host's loopback are not addresses the host can bind.
+    if ([string]::IsNullOrWhiteSpace($env:INAPPWEBVIEW_TEST_HOST) -and $env:NODE_SERVER_IP -notin @("10.0.2.2", "10.0.3.2")) {
         $env:INAPPWEBVIEW_TEST_HOST = $env:NODE_SERVER_IP
     }
     $nodeProcess = Start-Process -FilePath "node" -ArgumentList "index.js" -PassThru -NoNewWindow
