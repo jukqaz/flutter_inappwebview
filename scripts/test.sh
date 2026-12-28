@@ -32,7 +32,7 @@ fi
 dart $PROJECT_DIR/tool/env.dart
 
 cd $PROJECT_DIR/test_node_server
-node index.js &
+INAPPWEBVIEW_TEST_HOST="${INAPPWEBVIEW_TEST_HOST:-$NODE_SERVER_IP}" node index.js &
 
 # Only for Android
 # Open Chrome on the development device, navigate to chrome://flags, search for an item called Enable command line on non-rooted devices and change it to ENABLED and then restart the browser.

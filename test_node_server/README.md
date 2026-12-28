@@ -6,6 +6,7 @@ Node's built-in HTTPS implementation needs no npm `https` package.
 
 All four listeners bind to `127.0.0.1` by default. For a physical-device test
 on a trusted, isolated network, explicitly select the local interface using
-`INAPPWEBVIEW_TEST_HOST`. Never expose this fixture server to the Internet:
+`INAPPWEBVIEW_TEST_HOST`. `scripts/test.sh` and `scripts/test.ps1` set it to the
+address they pass to the integration tests. Never expose this fixture server to the Internet:
 the client-certificate error cases, sample credentials and proxy are designed
 for integration tests, not production authentication.

@@ -72,6 +72,9 @@ try {
     # Start Node Server
     Write-Host "Starting Node Server..."
     Push-Location (Join-Path $ProjectDir "test_node_server")
+    if ([string]::IsNullOrWhiteSpace($env:INAPPWEBVIEW_TEST_HOST)) {
+        $env:INAPPWEBVIEW_TEST_HOST = $env:NODE_SERVER_IP
+    }
     $nodeProcess = Start-Process -FilePath "node" -ArgumentList "index.js" -PassThru -NoNewWindow
     $JobProcesses += $nodeProcess
     Pop-Location
