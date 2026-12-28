@@ -41,6 +41,7 @@ if ([string]::IsNullOrWhiteSpace($env:NODE_SERVER_IP)) {
 
 $Failed = 0
 $JobProcesses = @()
+$PreviousTestHost = $env:INAPPWEBVIEW_TEST_HOST
 
 # Cleanup function to be called on exit
 function Cleanup {
@@ -120,6 +121,7 @@ try {
     Write-ErrorMsg "An error occurred: $_"
     $Failed = 1
 } finally {
+    $env:INAPPWEBVIEW_TEST_HOST = $PreviousTestHost
     Pop-Location
     Cleanup
 }
